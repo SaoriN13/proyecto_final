@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Top 10 Ciberataques en México - 2025</title>
+    <style>
+        /* Estilos generales y paleta de colores (Modo Oscuro / Tech) */
+        :root {
+            --bg-color: #0f111a;
+            --card-bg: #1a1d2d;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-color: #00f0ff;
+            --danger-color: #ff3366;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Encabezado */
+        header {
+            background: linear-gradient(135deg, #0d0f17 0%, #1a1d2d 100%);
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header h1 span {
+            color: var(--danger-color);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 10px auto 0;
+        }
+
+        /* Contenedor principal de la cuadrícula */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        /* Tarjetas de cada ataque */
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Pequeño detalle visual en el borde superior de la tarjeta */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent-color);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 240, 255, 0.1);
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: var(--accent-color);
+            font-size: 1.3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 15px 0 0 0;
+        }
+
+        .card li {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .card strong {
+            color: #fff;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(0, 240, 255, 0.1);
+            color: var(--accent-color);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .danger-badge {
+            background-color: rgba(255, 51, 102, 0.1);
+            color: var(--danger-color);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Top 10 Ciberataques en <span>México 2025</span></h1>
+        <p>Radiografía técnica y descriptiva de los incidentes que marcaron el año en materia de ciberseguridad.</p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>1. El megahackeo del grupo "Chronus" (SAT e IMSS-Bienestar)</h2>
+            <ul>
+                <li><span class="badge danger-badge">Data Breach</span></li>
+                <li><strong>Tipo de ataque:</strong> Brecha y exfiltración de datos.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Credenciales comprometidas y sistemas delegados a terceros sin controles modernos.</li>
+                <li><strong>Descripción técnica:</strong> Utilizaron nombres de usuario y contraseñas válidas robadas previamente. Sin autenticación multifactor (MFA), descargaron 2.3 TB de información en formatos PDF masivos y bases SQL.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>2. La extracción de datos con Inteligencia Artificial (Caso "Claude")</h2>
+            <ul>
+                <li><span class="badge">Prompt Injection</span></li>
+                <li><strong>Tipo de ataque:</strong> Ingeniería social contra IA y exfiltración.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Evasión de los filtros éticos y de seguridad en Modelos de Lenguaje Grande (LLMs).</li>
+                <li><strong>Descripción técnica:</strong> El cibercriminal utilizó "Claude Code" con instrucciones engañosas simulando un programa de recompensas ("Bug Bounty"). Logró que la IA generara scripts para vulnerar las bases del SAT y el INE.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>3. Vulneración de 20 millones de pensionados del IMSS</h2>
+            <ul>
+                <li><span class="badge danger-badge">API Exploit</span></li>
+                <li><strong>Tipo de ataque:</strong> Brecha de datos mediante explotación de API.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Interfaces de programación (API) sin validación de seguridad adecuada.</li>
+                <li><strong>Descripción técnica:</strong> Descubrieron un endpoint en las plataformas de consulta sin autenticación rigurosa. A través de scripts de scraping continuo, extrajeron silenciosamente datos clínicos de millones de registros.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>4. Secuestro de expedientes en la Fiscalía de Guanajuato</h2>
+            <ul>
+                <li><span class="badge danger-badge">Ransomware</span></li>
+                <li><strong>Tipo de ataque:</strong> Secuestro de datos con doble extorsión.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Phishing o accesos remotos mal protegidos.</li>
+                <li><strong>Descripción técnica:</strong> El grupo Tekir APT accedió vía phishing. Exfiltraron más de 250 GB de carpetas de investigación sensibles y desplegaron malware para cifrar discos duros, exigiendo pago bajo amenaza de publicación.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>5. Fraudes bancarios millonarios vía "Terceros"</h2>
+            <ul>
+                <li><span class="badge">Supply Chain</span></li>
+                <li><strong>Tipo de ataque:</strong> Ataque a la cadena de suministro (Supply Chain Attack).</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Integraciones de software de terceros con privilegios excesivos.</li>
+                <li><strong>Descripción técnica:</strong> Atacaron a empresas externas proveedoras de software (nómina/administración). Utilizaron esa conexión "de confianza" para inyectar código malicioso y automatizar transferencias ilícitas en los bancos.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>6. Ataque de Ransomware contra el corporativo PCM</h2>
+            <ul>
+                <li><span class="badge danger-badge">Ransomware</span></li>
+                <li><strong>Tipo de ataque:</strong> Bloqueo y cifrado industrial.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Vulnerabilidades no parcheadas en la infraestructura de red corporativa.</li>
+                <li><strong>Descripción técnica:</strong> El grupo RansomHub se infiltró, sustrajo cerca de 3 GB de información logística hipercrítica y encriptó los servidores principales, interrumpiendo la cadena de suministro industrial.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>7. La "Megabase de Datos" en venta</h2>
+            <ul>
+                <li><span class="badge">Data Brokering</span></li>
+                <li><strong>Tipo de ataque:</strong> Consolidación de datos masivos.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Falta de protección contra el cruce de datos y múltiples fugas históricas.</li>
+                <li><strong>Descripción técnica:</strong> Recolección y arquitectura de datos criminal. Tomaron información de múltiples brechas usando llaves primarias (RFC/CURP) para crear perfiles detallados de millones de ciudadanos para fraudes.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>8. Hackeo a los sistemas de la UNAM</h2>
+            <ul>
+                <li><span class="badge">Intrusión</span></li>
+                <li><strong>Tipo de ataque:</strong> Intrusión a redes académicas.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Segmentación de red débil en sistemas heredados (Legacy Systems).</li>
+                <li><strong>Descripción técnica:</strong> Aprovechando el periodo vacacional, buscaron entrar por servidores perimetrales desactualizados. Fueron detectados y los administradores desconectaron y aislaron los servidores comprometidos a tiempo.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>9. Censura cibernética contra medios periodísticos</h2>
+            <ul>
+                <li><span class="badge">DDoS</span></li>
+                <li><strong>Tipo de ataque:</strong> Ataque de Denegación de Servicio Distribuido (DDoS).</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Capacidad limitada de ancho de banda y falta de firewalls de aplicaciones web (WAF).</li>
+                <li><strong>Descripción técnica:</strong> Alquilaron una botnet masiva enviando solicitudes simultáneas a los servidores de MTP Noticias y Semanario Zeta, saturándolos e incapacitándolos para procesar el tráfico hasta hacerlos colapsar.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>10. Brechas en sistemas municipales (Cancún y Jalisco)</h2>
+            <ul>
+                <li><span class="badge danger-badge">Web Exploit</span></li>
+                <li><strong>Tipo de ataque:</strong> Explotación de aplicaciones web de terceros.</li>
+                <li><strong>Vulnerabilidad explotada:</strong> Sistemas obsoletos desarrollados y administrados por privados.</li>
+                <li><strong>Descripción técnica:</strong> Plataformas como Comude presentaban fallas básicas como inyecciones SQL. A través de estas brechas en bases de datos heredadas sin mantenimiento, robaron la información de usuarios registrados.</li>
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
